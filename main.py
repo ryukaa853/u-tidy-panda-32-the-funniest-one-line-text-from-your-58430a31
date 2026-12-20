@@ -13,8 +13,15 @@ ENTRY = (
     "dodges the cold floor; 9am meeting to hear 'traffic was crazy.'"
 )
 
-assert 1 <= len(ENTRY) < 140, f"entry must be under 140 chars, got {len(ENTRY)}"
-assert "\n" not in ENTRY and ENTRY == ENTRY.strip()
+def validate_entry(text: str) -> None:
+    """Fail loudly here rather than silently scoring 0 at the gate."""
+    if not 1 <= len(text) < 140:
+        raise ValueError(f"entry must be under 140 chars, got {len(text)}")
+    if "\n" in text or text != text.strip():
+        raise ValueError("entry must be exactly one line, no edge whitespace")
+
+
+validate_entry(ENTRY)
 
 
 def main() -> None:
